@@ -3,4 +3,4 @@ Evaluating the migration patterns of birds with respect to their diet types to d
 ## Citation for article 
 Tobias, J. A., & Pigot, A. L. (2019). Integrating behaviour and ecology into Global Biodiversity Conservation Strategies. Philosophical Transactions of the Royal Society B: Biological Sciences, 374(1781), 20190012. (https://doi.org/10.1098/rstb.2019.0012)
 ## Citation for Github repository
-
+RS-eco. (2022). traitdata. Github. (https://github.com/RS-eco/traitdata?tab=readme-ov-file)
