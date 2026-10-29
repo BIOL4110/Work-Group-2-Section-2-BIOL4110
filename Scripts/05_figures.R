@@ -1,14 +1,14 @@
-data("trait_glossary")
-
-
-birds <- bird_behav
-unique(bird_behav$Diet)
-unique(bird_behav$Foraging)
-
 install.packages("ggplot2")
-
+library(traitdata)
 library(ggplot2)
 
+# Checking how many different diets
+unique(bird_behav$Diet)
+
+# Assigning behavior data to workable variable
+birds <- bird_behav
+
+# Stacked bar graph showing each diet types migratory status in proportions
 ggplot(birds, aes(x = Diet, fill = Migration)) +
   geom_bar(position = "fill") +
   labs(
