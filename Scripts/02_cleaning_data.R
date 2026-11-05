@@ -5,4 +5,5 @@ library(tidyverse)
 
 #select columns that will be tested
 bird_behav_clean <- bird_behav |> 
-  select(LogRangeSize,Species, Diet, Migration, scientificNameStd)
+  select(LogRangeSize,Species, Diet, Migration, scientificNameStd) |> 
+  filter_out(Diet == "Ca")
