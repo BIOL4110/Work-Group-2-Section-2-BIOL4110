@@ -19,7 +19,7 @@ bird_lrt <- vglm(Migration ~ Diet,
 
 bird_lrt0 <- update(bird_lrt, . ~  1)
 
-##test if theres is sig. dif. from null model
+##test if there's is sig. dif. from null model
 
 lrtest(bird_lrt0, bird_lrt)
 
