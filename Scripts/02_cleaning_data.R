@@ -8,6 +8,19 @@ bird_behav_clean <- bird_behav |>
   select(LogRangeSize,Species, Diet, Migration, scientificNameStd) |> 
   filter_out(Diet == "Ca")
 
+#convert diet and migration into factors
+bird_behav_clean <- bird_behav_clean |> 
+  mutate(Diet = as.factor(Diet))
+
+bird_behav_clean <- bird_behav_clean |> 
+  mutate(Migration = as.factor(Migration))
+
+#reorder factors 
+
+bird_behav_clean_relevel <- bird_behav_clean |> 
+  mutate(Migration = fct_relevel(Migration, "Sedentary", "PartiallyMigratory", "Migratory"))
+
+
 #Phylogenic tree 
 
 install.packages("ape")
