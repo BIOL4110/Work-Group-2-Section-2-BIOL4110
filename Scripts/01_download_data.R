@@ -7,3 +7,4 @@ remotes::install_github("RS-eco/traitdata", build = F, build_vignettes = F, forc
 library(traitdata)
 
 data(bird_behav)
+
