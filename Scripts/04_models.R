@@ -1,27 +1,8 @@
-##install packages
-install.packages("VGAM")
+#Fitting Phylogenetic GLM of diet on migration and accounting for phylogeny
 
-##access them in library
-library(VGAM)
+fit_boot <- phyloglm(Migration_bin ~ Diet, data = bird_data_phylo, phy = bird_tree_filtered, method = "logistic_MPLE", boot = 10)
+summary(fit_boot)
 
-bird_behav_clean_relevel <- bird_behav_clean |> 
-  mutate(Migration = fct_relevel(Migration, "Sedentary", "PartiallyMigratory", "Migratory"))
+#Fitting phylogenetic GLM with diet and absolute latitude as covariates on migration, accounting for phylogeny
 
-
-
-##perform multinomial logistic regression test
-
-bird_lrt <- vglm(Migration ~ Diet,
-                 data = bird_behav_clean_relevel,
-                 family = multinomial)
-
-##create null model
-
-bird_lrt0 <- update(bird_lrt, . ~  1)
-
-##test if there's is sig. dif. from null model
-
-lrtest(bird_lrt0, bird_lrt)
-
-##review results of logistic regression
-summary(bird_lrt)
+fit_boot_abs_lat <- phyloglm(Migration_bin ~ Diet + abs_lat, data = bird_data_phylo, phy = bird_tree_filtered, method = "logistic_MPLE", btol = 30)
