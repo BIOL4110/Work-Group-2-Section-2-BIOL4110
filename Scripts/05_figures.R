@@ -26,8 +26,7 @@ plot_data <- rbind(
   data.frame(
     Predictor = names(coef(fit_boot)),
     Estimate = coef(fit_boot),
-    SE = sqrt(diag(vcov(fit_boot))),
-    Model = ("Diet only")))
+    SE = sqrt(diag(vcov(fit_boot)))))
 
 plot_data <- subset(plot_data, Predictor != "(Intercept)")
 
@@ -62,8 +61,8 @@ plot_data1 <- rbind(
   data.frame(
     Predictor = names(coef(fit_boot_abs_lat)),
     Estimate = coef(fit_boot_abs_lat),
-    SE = sqrt(diag(vcov(fit_boot_abs_lat))),
-    Model = ("Diet + latitude")))
+    SE = sqrt(diag(vcov(fit_boot_abs_lat)))
+    ))
 
 plot_data1 <- subset(plot_data1, Predictor != "(Intercept)")
 
