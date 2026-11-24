@@ -1,3 +1,5 @@
+### Initial install of bird data package 
+
 # Install devtools if not available
 if(!"remotes" %in% installed.packages()[,"Package"]) install.packages("remotes")
 
