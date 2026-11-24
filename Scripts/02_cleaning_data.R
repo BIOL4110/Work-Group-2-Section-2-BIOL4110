@@ -21,7 +21,7 @@ library(traitdata)
 data(bird_behav)
 
 #Getting avonet dataset and making sure species name format matches the format in our bird_behav dataset, also creating a column for absolute latitude
-avonet <- read.csv("/BIOL4110/AVONET Supplementary dataset 1 (1).csv")
+avonet <- read.csv("data/raw/AVONET Supplementary dataset 1 (1).csv")
 
 avonet_sub <- avonet |>
   mutate(scientificNameStd = trimws(Species3),
