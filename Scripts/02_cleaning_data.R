@@ -11,19 +11,7 @@ library(phytools)
 library(devtools)
 library(phylolm)
 
-#Downloading data
-# Install devtools if not available
-if(!"remotes" %in% installed.packages()[,"Package"]) install.packages("remotes")
-
-# Install traitdata package from Github
-remotes::install_github("RS-eco/traitdata", build = F, build_vignettes = F, force=T)
-
-library(traitdata)
-
-data(bird_behav)
-
-#Getting avonet dataset and making sure species name format matches the format in our bird_behav dataset, also creating a column for absolute latitude
-avonet <- read.csv("data/raw/AVONET Supplementary dataset 1 (1).csv")
+## making sure species name format matches the format in our bird_behav dataset, also creating a column for absolute latitude
 
 avonet_sub <- avonet |>
   mutate(scientificNameStd = trimws(Species3),
