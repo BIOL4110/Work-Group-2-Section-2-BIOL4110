@@ -10,3 +10,6 @@ library(traitdata)
 
 data(bird_behav)
 
+
+#Getting avonet dataset for latitude
+avonet <- read.csv("data/raw/AVONET Supplementary dataset 1 (1).csv")
