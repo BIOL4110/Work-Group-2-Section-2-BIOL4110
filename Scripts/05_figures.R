@@ -1,3 +1,5 @@
+### Main figures comparing our variables
+
 install.packages("ggplot2")
 library(traitdata)
 library(ggplot2)
