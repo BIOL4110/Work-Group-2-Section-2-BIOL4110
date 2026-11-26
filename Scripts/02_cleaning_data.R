@@ -108,7 +108,6 @@ bird_data_phylo$Migration <- factor(
     "Migratory"
   )
 )
-View(bird_data_phylo)
 
 is.null(bird_tree_filtered$edge.length)
 all(is.finite(bird_tree_filtered$edge.length))
