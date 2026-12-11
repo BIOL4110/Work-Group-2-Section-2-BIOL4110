@@ -1,15 +1,10 @@
 ### Data cleaning and introducing additional variables (phylogenetic tree & Latitude)
 
-#install the necessary packages
+#install the necessary packages for future analysis
 install.packages("tidyverse")
-install.packages("phylolm")
 #load packages 
 library(tidyverse)
-library(dplyr)
 library(ape)
-library(phytools)
-library(devtools)
-library(phylolm)
 
 ## making sure species name format matches the format in our bird_behav dataset, also creating a column for absolute latitude
 
@@ -64,7 +59,7 @@ birds$tree_name <- gsub(
 )
 
 bird_data_phylo <- birds[
-  birds$tree_name %in% bird_tree_filtered$tip.label &
+  birds$tree_name%in%bird_tree_filtered$tip.label &
     !is.na(birds$Diet) &
     !is.na(birds$Migration) &
     !is.na(birds$abs_lat),
@@ -113,13 +108,19 @@ is.null(bird_tree_filtered$edge.length)
 all(is.finite(bird_tree_filtered$edge.length))
 
 #Changing migration category to contain only migrant and sedentary by grouping previous "Migratory" and "PartiallyMigratory" occurrances as one into "migrant" and leaving "Sedentary" as is
-bird_data_phylo$Migration <- ifelse(bird_data_phylo$Migration == "Sedentary", "Sedentary", "Migrant")
+bird_data_phylo$Migration<-ifelse(bird_data_phylo$Migration == "Sedentary", "Sedentary", "Migrant")
 
 
 #Binning the migration column cells into 0 if cell contains text "Sedentary" or 1 if cell contains "Migrant" to prepare for phylogenetic glm
-bird_data_phylo$Migration_bin <- ifelse(bird_data_phylo$Migration == "Sedentary", 0, 1)
+bird_data_phylo$Migration_bin<-ifelse(bird_data_phylo$Migration == "Sedentary", 0, 1)
 
 #Releveling diet category to set generalist as referance
-bird_data_phylo$Diet <- relevel(bird_data_phylo$Diet, ref = "Generalist")
+bird_data_phylo$Diet<-relevel(bird_data_phylo$Diet, ref = "Generalist")
+
+#Scaling abs_lat to convert to z values
+bird_data_phylo <- bird_data_phylo %>%
+  mutate(scaled_abs_lat = as.numeric(scale(abs_lat)))
+
+
 
 
