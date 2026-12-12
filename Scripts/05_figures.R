@@ -138,3 +138,13 @@ library(ggtree)
 
 #Using ggtree function to plot the phylogenetic tree
 ggtree(bird_tree_filtered, layout = "circular", linewidth = 0.5)
+
+#Making a table to compare model with linear latitude term only to model with linear and quadratic term
+table <- data.frame(
+  Model  = c("Linear", "Linear + Quadratic"),
+  Loglik = round(c(fit_boot_abs_lat$logLik, PGLM_Quadratic$logLik)),
+  AIC    = round(c(fit_boot_abs_lat$aic, PGLM_Quadratic$aic)),
+  alpha  = c(fit_boot_abs_lat$alpha, PGLM_Quadratic$alpha))
+table$dAIC <- table$AIC - min(table$AIC)
+table
+
