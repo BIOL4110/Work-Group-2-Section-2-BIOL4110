@@ -7,6 +7,6 @@ Tobias, J.A., Sheard, C., Pigot, A.L., Devenish, A.J.M., Yang, J., Sayol, F., et
 ## Citation for Github repository
 RS-eco. (2022). traitdata. Github. (https://github.com/RS-eco/traitdata?tab=readme-ov-file)
 
-##Link to Final Paper
+## Link to Final Paper
 Our Final Paper is [here](https://github.com/AaOrz/Work-Group-2-BIOL4110/blob/main/Final_Paper/G2%20-%20Final%20Report-BIOL_4110%20(2).pdf)
 
