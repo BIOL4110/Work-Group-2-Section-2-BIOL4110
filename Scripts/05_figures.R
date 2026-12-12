@@ -127,3 +127,14 @@ ggplot(plot_data1, aes(x = Estimate, y = Predictor, colour = Model)) +
   theme(plot.title = element_text(hjust = 0.5)) +
   theme(axis.text.y = element_text(size = 11))
 
+##Plotting phylogenetic tree
+#Installing packages required for plotting phylogenetic tree
+
+if (!requireNamespace("BiocManager", quietly = TRUE)) install.packages("BiocManager")
+if (!requireNamespace("ggtree", quietly = TRUE)) {
+  BiocManager::install("ggtree", update = FALSE, ask = FALSE)
+}
+library(ggtree)
+
+#Using ggtree function to plot the phylogenetic tree
+ggtree(bird_tree_filtered, layout = "circular", linewidth = 0.5)
